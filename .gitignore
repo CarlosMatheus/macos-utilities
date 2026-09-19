@@ -1,0 +1,78 @@
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Generated builds, app bundles, extensions, and compiler caches
+build/
+dist/
+.build/
+DerivedData/
+ModuleCache/
+*.app/
+*.appex/
+*.dSYM/
+*.o
+*.a
+*.dylib
+*.so
+*.pcm
+*.swiftmodule
+*.swiftdoc
+*.swiftsourceinfo
+
+# Swift/Xcode local state (keep manifests, lockfiles, and shared schemes)
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+# Standalone executable produced by the MKV developer harness
+/mkv_open_project/mkvprobe
+
+# Python bytecode, virtual environments, and tool caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# JavaScript dependencies and generated coverage reports
+node_modules/
+.nyc_output/
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+
+# Machine-local editor settings, logs, and temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.log
+*.tmp
+*.temp
+.cache/
+
+# Opt-in location for private recordings, emails, hardware dumps, and scratch work
+# Keep deliberate, sanitized fixtures in tests/ and documentation assets in docs/.
+.local/
+
+# Local configuration and signing secrets; retain safe example configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+*.key
+*.pem
+*.p12
+*.pfx
+*.mobileprovision

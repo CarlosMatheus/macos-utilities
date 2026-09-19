@@ -1,0 +1,10 @@
+.color-brightness-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+#color-brightness{flex:1;min-width:0;height:10px;appearance:none;-webkit-appearance:none;border-radius:9px;background:linear-gradient(to right,#000,var(--bright-color,#fff));margin:3px 0;cursor:pointer;border:1px solid #ffffff20}
+#color-brightness::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:19px;height:19px;border:2px solid #fff;border-radius:50%;background:#becdc5;box-shadow:0 1px 5px #0006}
+#color-brightness-value{width:38px;text-align:right;font-size:11px;color:#bec7c1;font-variant-numeric:tabular-nums}
+#color-brightness-note{font-size:9px;color:#929ca6;margin:8px 0 13px}
+/* Editing remains enabled during a save; only the last queued choice follows. */
+body[data-saving=true] .picker-card,body[data-saving=true] .presets,body[data-saving=true] .timing-panel{opacity:1}
+.apply-status[data-state=saving]{border-color:#665c39;background:#26241c}
+.apply-status[data-state=saving] .status-icon{color:#e0c599}
+main .color-stage{height:clamp(130px,calc(100vh - 785px),285px)!important}

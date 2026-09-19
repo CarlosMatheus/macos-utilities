@@ -1,0 +1,29 @@
+.timing-panel{margin-top:12px;padding:13px 16px;border:1px solid #353b40;border-radius:11px;background:#1a1e21}
+.timing-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timing-heading h2{font-size:12px}
+.text-button{border:0;background:transparent;color:#b9d5c5;font-size:10px;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+.text-button:disabled{opacity:.5;cursor:default}
+#timing-fields{border:0;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}
+#timing-fields label{display:flex;flex-direction:column;gap:6px;color:#a7afb8;font-size:10px}
+#timing-fields select{width:100%;min-width:0;height:34px;padding:5px 9px;border:1px solid #40464d;border-radius:6px;background:#23282d;color:#eef1f2;font:inherit;font-size:12px}
+#timing-fields:disabled{opacity:.5}
+#timing-fields select:focus-visible{outline:2px solid #b9dbcb;outline-offset:2px}
+.timing-panel p{margin:7px 0 0;color:#929ca6;font-size:10px;line-height:1.4}
+#timing-status{margin-top:3px}
+.timing-panel[data-invalid=true] #timing-status{color:#efb194}
+.timing-panel[data-invalid=true] select{border-color:#cc856c}
+body[data-saving=true] .timing-panel{opacity:.65}
+main .color-stage{height:clamp(130px,calc(100vh - 755px),285px)!important}
+@media(max-height:960px){
+  main{padding:18px 24px 14px}
+  .app-header{margin-bottom:16px}
+  .card-heading{padding:14px 18px}
+  .picker-controls{padding:17px 18px 13px}
+  .hue-row{margin-bottom:15px}
+  .readouts>div{padding-top:9px}
+  main .presets{padding:15px 3px!important}
+  .apply-status{min-height:59px;padding:11px 14px}
+  .timing-panel{padding:10px 14px;margin-top:10px}
+  .save-panel{padding:9px 2px;margin-top:9px}
+  footer{margin-top:9px}
+}

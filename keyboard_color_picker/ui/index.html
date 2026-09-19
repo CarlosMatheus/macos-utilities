@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Keyboard Color</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="timers.css">
+  <link rel="stylesheet" href="brightness.css">
+  <link rel="stylesheet" href="autosave.css">
+  <script src="color.js" defer></script>
+  <script src="scheduler.js" defer></script>
+  <script src="timers.js" defer></script>
+  <script src="brightness.js" defer></script>
+  <script src="autosave.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="app-header">
+    <div class="brand">
+      <div class="app-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="2" y="6" width="24" height="16" rx="4"/><path d="M7 11h1m5 0h1m5 0h1M7 16h1m5 0h1m5 0h1M10 19h8"/></svg></div>
+      <div><h1>Keyboard Color</h1><p>Make your desk feel like you.</p></div>
+    </div>
+    <div id="connection" class="connection" data-state="checking"><span class="dot"></span><span id="connection-label">Connecting</span></div>
+  </header>
+
+  <section class="picker-card" aria-labelledby="picker-title">
+    <div class="card-heading"><h2 id="picker-title">Color picker</h2><span class="device-name">LOGITECH G · PRO X TKL</span></div>
+    <div class="color-stage">
+      <div class="preview" id="preview"><div class="preview-caption"><span>SELECTED COLOR</span><strong id="preview-hex">#FFFFFF</strong></div></div>
+      <div class="sv" id="sv" tabindex="0" role="group" aria-label="Saturation and brightness. Use left and right arrows for saturation, up and down arrows for brightness.">
+        <div class="sv-marker" id="sv-marker"></div>
+        <span class="sr-only" id="sv-description"></span>
+      </div>
+    </div>
+    <div class="picker-controls">
+      <div class="hue-row"><span class="control-label">HUE</span><div class="hue-track"><input id="hue" type="range" min="0" max="359" step="1" value="0" aria-label="Hue"><span class="hue-thumb" id="hue-thumb"></span></div><span id="hue-value">0°</span></div>
+      <div class="color-brightness-row"><label class="control-label" for="color-brightness">COLOR BRIGHTNESS</label><input id="color-brightness" type="range" min="0" max="100" step="0.1" value="100" aria-describedby="color-brightness-note"><output id="color-brightness-value" for="color-brightness">100%</output></div>
+      <p id="color-brightness-note">Moves vertically in the gradient · Fine adjustment from black to full color</p>
+      <div class="value-inputs">
+        <div class="hex-field"><label for="hex">HEX</label><div class="hex-input-wrap"><input id="hex" value="#FFFFFF" spellcheck="false" autocomplete="off" maxlength="7" aria-describedby="validation"><button id="copy" class="icon-button" aria-label="Copy hex color" title="Copy hex color"><svg viewBox="0 0 20 20"><rect x="7" y="3" width="9" height="11" rx="2"/><path d="M12 17H5a2 2 0 0 1-2-2V7"/></svg></button></div></div>
+        <div class="rgb-field"><span class="input-label">RGB</span><div class="rgb-inputs"><label><span>R</span><input id="red" type="number" min="0" max="255" value="255" aria-label="Red"></label><label><span>G</span><input id="green" type="number" min="0" max="255" value="255" aria-label="Green"></label><label><span>B</span><input id="blue" type="number" min="0" max="255" value="255" aria-label="Blue"></label></div></div>
+      </div>
+      <div id="validation" class="validation" role="alert"></div>
+      <div class="readouts"><div><span>HSV</span><output id="hsv-output"></output></div><div><span>HSL</span><output id="hsl-output"></output></div><div><span>CMYK</span><output id="cmyk-output"></output></div></div>
+    </div>
+  </section>
+
+  <section class="presets" aria-label="Quick colors"><span class="control-label">QUICK COLORS</span><div class="swatches" id="swatches"></div></section>
+
+  <section id="brightness-panel" class="brightness-panel" aria-labelledby="brightness-title">
+    <div class="brightness-heading"><h2 id="brightness-title"><label for="brightness">Hardware LED level</label></h2><output id="brightness-value" for="brightness">—</output><button id="reload-brightness" class="text-button" type="button">Read from keyboard</button></div>
+    <input id="brightness" type="range" min="0" max="4" step="1" value="4" disabled aria-describedby="brightness-note brightness-status">
+    <div class="brightness-marks" aria-hidden="true"><span>Off</span><span>12%</span><span>25%</span><span>50%</span><span>100%</span></div>
+    <p id="brightness-status" role="status" aria-live="polite">Reading keyboard brightness…</p>
+    <p id="brightness-note">Separate five-step hardware control · Its reconnect persistence is not yet verified.</p>
+  </section>
+
+  <section class="apply-status" aria-label="Keyboard status">
+    <div class="status-icon" id="status-icon" aria-hidden="true">✓</div>
+    <div class="status-text"><strong id="status-title" role="status" aria-live="polite">Checking your keyboard…</strong><span id="status-detail">Choose a color. We’ll take care of the rest.</span></div>
+    <button id="retry" class="retry" hidden>Retry</button>
+    <span class="auto-badge" id="auto-badge">AUTO SAVE</span>
+  </section>
+  <section id="timing-panel" class="timing-panel" aria-labelledby="timing-title">
+    <div class="timing-heading"><h2 id="timing-title">Inactivity lighting</h2><button id="reload-timers" class="text-button" type="button">Read from keyboard</button></div>
+    <fieldset id="timing-fields" disabled>
+      <legend class="sr-only">Lighting timers</legend>
+      <label for="idle-timeout">Idle lighting after<select id="idle-timeout" aria-describedby="timing-note timing-status"></select></label>
+      <label for="off-timeout">Lights off after<select id="off-timeout" aria-describedby="timing-note timing-status"></select></label>
+    </fieldset>
+    <p id="timing-note">Both count from your last keypress. Changes apply and save automatically.</p>
+    <p id="timing-status" role="status" aria-live="polite">Reading saved timers…</p>
+  </section>
+  <footer><span><span class="tiny-dot"></span>Auto-save after a 600 ms pause</span><span>Backed up · Read-back verified</span></footer>
+</main>
+</body>
+</html>

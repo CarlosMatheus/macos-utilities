@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>local.macos-utilities.folder-counts</string>
+    <key>CFBundleName</key><string>Folder Counts</string>
+    <key>CFBundleDisplayName</key><string>Folder Counts</string>
+    <key>CFBundleExecutable</key><string>FolderCounts</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>4</string>
+    <key>CFBundleShortVersionString</key><string>1.1.1</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSAppleEventsUsageDescription</key><string>Folder Counts reads open Finder locations, shows the Comments column, and updates its own count text while preserving your comments.</string>
+    <key>NSDocumentsFolderUsageDescription</key><string>Count folder entries to display recursive item totals in Finder.</string>
+    <key>NSDownloadsFolderUsageDescription</key><string>Count folder entries to display recursive item totals in Finder.</string>
+    <key>NSDesktopFolderUsageDescription</key><string>Count folder entries to display recursive item totals in Finder.</string>
+</dict></plist>

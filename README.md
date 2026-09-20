@@ -1,6 +1,6 @@
 # macOS Utilities
 
-A collection of small, independent macOS utilities for everyday annoyances: setting a keyboard's lighting, previewing MKV videos in Finder, reading Outlook messages without Outlook, and simplifying Spotlight results.
+A collection of small, independent macOS utilities for everyday annoyances: setting a keyboard's lighting, previewing MKV videos in Finder, reading Outlook messages without Outlook, simplifying Spotlight results, and displaying folder item counts.
 
 Each project owns its source, any build/install scripts, and detailed documentation. There is no shared application, root installer, or requirement to use every utility.
 
@@ -12,6 +12,7 @@ Each project owns its source, any build/install scripts, and detailed documentat
 | [MKV Quick Look](mkv_open_project/README.md) | Finder spacebar previews for supported Matroska video/audio, with playback and seeking controls | Swift, Objective-C, CoreMedia, an XPC audio helper |
 | [MSG to Text](msg_to_text_project/README.md) | Read Outlook `.msg` headers and body as text through Quick Look, a Finder Quick Action, or a double-click handler | Python standard library, AppleScript, Swift |
 | [Spotlight Apps Only](spotlight_apps_only/README.md) | Map ⌘Space to Spotlight's native Applications view, with backup and exact shortcut restoration | Python standard library, native macOS shortcut APIs |
+| [Folder Counts](finder_folder_counts/README.md) | Background recursive folder counts in Finder's Comments column, with login startup and reversible comment updates | Swift/AppKit, Finder AppleScript, FSEvents, launchd |
 
 These are purpose-built tools, not general compatibility guarantees. Check each project's README for supported hardware, formats, macOS requirements, signing notes, and limitations.
 
@@ -72,6 +73,18 @@ python3 spotlight-apps-shortcut.py plan
 
 No service or replacement launcher is installed. An explicit `apply` command backs up and remaps ⌘Space to the native Apps view; `restore` reinstates the original shortcut entries. Other Spotlight entry points remain available. Read the [usage, backup behavior, and limitations](spotlight_apps_only/README.md) before applying. The older source-suppression script has been deprecated and removed; see the [migration notes](spotlight_apps_only/README.md#legacy-script-deprecated-and-removed) if you previously used it.
 
+### Folder Counts
+
+```sh
+cd finder_folder_counts
+bash test.sh
+bash install.sh
+```
+
+Installs `~/Applications/Folder Counts.app` and a per-user login agent. Approve Finder Automation when prompted. The **#** menu-bar helper enables Comments in open List-view windows and annotates eligible folder rows with debounced recursive counts, preserving your own notes. This changes folder metadata and view settings; it is not a custom Finder column or an always-current whole-disk index. Menu controls include Pause, Start at Login, comment cleanup, and recoverable uninstall.
+
+[Counting rules, resource limits, permissions, and recovery](finder_folder_counts/README.md)
+
 ## Development and checks
 
 Work inside the relevant project; there is no root build pipeline. Build outputs are intentionally ignored, so a fresh clone contains source rather than ready-to-run app bundles.
@@ -92,6 +105,12 @@ Spotlight Apps Only also has offline tests, using simulated preference stores:
 python3 -m unittest discover -s spotlight_apps_only/tests -v
 ```
 
+Folder Counts has offline Swift tests using temporary fixtures and a simulated Finder interface:
+
+```sh
+bash finder_folder_counts/test.sh
+```
+
 ## Repository layout
 
 ```text
@@ -101,7 +120,8 @@ macos-utilities/
 ├── keyboard_color_picker/     # native shell/helper, web UI, docs, offline tests
 ├── mkv_open_project/          # player extension, audio helper, developer harness
 ├── msg_to_text_project/       # parser, AppleScript app, Quick Action, extension
-└── spotlight_apps_only/      # apps-only shortcut script, tests, documentation
+├── spotlight_apps_only/      # apps-only shortcut script, tests, documentation
+└── finder_folder_counts/     # menu-bar agent, recursive counts, recovery, tests
 ```
 
 ## What belongs in Git

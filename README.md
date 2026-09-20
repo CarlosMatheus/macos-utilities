@@ -1,8 +1,8 @@
 # macOS Utilities
 
-A collection of small, independent macOS utilities for everyday annoyances: setting a keyboard's lighting, previewing MKV videos in Finder, and reading Outlook messages without Outlook.
+A collection of small, independent macOS utilities for everyday annoyances: setting a keyboard's lighting, previewing MKV videos in Finder, reading Outlook messages without Outlook, and simplifying Spotlight results.
 
-Each project owns its source, build/install scripts, and detailed documentation. There is no shared application, root installer, or requirement to install all three.
+Each project owns its source, any build/install scripts, and detailed documentation. There is no shared application, root installer, or requirement to use every utility.
 
 ## Projects
 
@@ -11,12 +11,13 @@ Each project owns its source, build/install scripts, and detailed documentation.
 | [Keyboard Color](keyboard_color_picker/README.md) | A color picker with debounced onboard saves, brightness controls, and inactivity timers for a supported Logitech G PRO X TKL LIGHTSPEED | Swift/AppKit, WebKit, JavaScript, C/IOKit |
 | [MKV Quick Look](mkv_open_project/README.md) | Finder spacebar previews for supported Matroska video/audio, with playback and seeking controls | Swift, Objective-C, CoreMedia, an XPC audio helper |
 | [MSG to Text](msg_to_text_project/README.md) | Read Outlook `.msg` headers and body as text through Quick Look, a Finder Quick Action, or a double-click handler | Python standard library, AppleScript, Swift |
+| [Spotlight Apps Only](spotlight_apps_only/README.md) | Map ⌘Space to Spotlight's native Applications view, with backup and exact shortcut restoration | Python standard library, native macOS shortcut APIs; legacy Bash script |
 
 These are purpose-built tools, not general compatibility guarantees. Check each project's README for supported hardware, formats, macOS requirements, signing notes, and limitations.
 
 ## Getting started
 
-Builds use macOS and Apple's command-line tools, including Swift, Clang, and codesign. MSG to Text also needs Python 3. Node.js is needed only for Keyboard Color's automated tests. The current scripts use system frameworks and language libraries; there is no repository-wide package installation step.
+The compiled utilities use macOS and Apple's command-line tools, including Swift, Clang, and codesign. MSG to Text and Spotlight Apps Only need Python 3; the latter requires 3.9 or later and no compilation. Node.js is needed only for Keyboard Color's automated tests. The current scripts use system frameworks and language libraries; there is no repository-wide package installation step.
 
 Run each command block below from this repository's root, and choose only the project you want. Read the installation effects before running an installer.
 
@@ -60,6 +61,17 @@ Use Space in Finder for a preview, the Quick Action to open text, or double-clic
 
 [Usage, privacy details, signing, and uninstall instructions](msg_to_text_project/README.md)
 
+### Spotlight Apps Only
+
+Preview the shortcut change without changing settings:
+
+```sh
+cd spotlight_apps_only
+python3 spotlight-apps-shortcut.py plan
+```
+
+No service or replacement launcher is installed. An explicit `apply` command backs up and remaps ⌘Space to the native Apps view; `restore` reinstates the original shortcut entries. Other Spotlight entry points remain available. Read the [usage, backup behavior, and limitations](spotlight_apps_only/README.md) before applying. The older source-suppression script is retained separately and is not the recommended apps-only workflow.
+
 ## Development and checks
 
 Work inside the relevant project; there is no root build pipeline. Build outputs are intentionally ignored, so a fresh clone contains source rather than ready-to-run app bundles.
@@ -74,6 +86,12 @@ It exercises JavaScript controllers and simulated native hardware with sanitizer
 
 For MKV Quick Look, see its [developer harness](mkv_open_project/README.md#developer-harness). MSG to Text's README describes the three entry points to check after installation. Installers and live integration checks are not read-only tests: they can replace installed apps, change registrations, or alter device settings.
 
+Spotlight Apps Only also has offline tests, using simulated preference stores:
+
+```sh
+python3 -m unittest discover -s spotlight_apps_only/tests -v
+```
+
 ## Repository layout
 
 ```text
@@ -82,7 +100,8 @@ macos-utilities/
 ├── .gitignore
 ├── keyboard_color_picker/     # native shell/helper, web UI, docs, offline tests
 ├── mkv_open_project/          # player extension, audio helper, developer harness
-└── msg_to_text_project/       # parser, AppleScript app, Quick Action, extension
+├── msg_to_text_project/       # parser, AppleScript app, Quick Action, extension
+└── spotlight_apps_only/      # apps-only shortcut script, tests, legacy suppression tool
 ```
 
 ## What belongs in Git

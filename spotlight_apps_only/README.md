@@ -2,11 +2,11 @@
 
 Make **⌘Space open Spotlight's native Applications view** so you can type an app name and launch it, without mixed file, mail, action, or web results in that search mode.
 
-The new [spotlight-apps-shortcut.py](spotlight-apps-shortcut.py) routes the shortcut directly to the native Apps action. It does not try to maintain an ever-growing list of excluded content sources. No background process, third-party package, Accessibility permission, or replacement launcher is required.
+The [spotlight-apps-shortcut.py](spotlight-apps-shortcut.py) script routes the shortcut directly to the native Apps action. It does not try to maintain an ever-growing list of excluded content sources. No background process, third-party package, Accessibility permission, or replacement launcher is required.
 
 **Scope:** this changes what ⌘Space opens. It does not remove Spotlight's other modes, prevent deliberately switching modes, or make every Spotlight entry point apps-only. The menu-bar Spotlight button and other shortcuts remain separate. This is an app-launching workflow, not a security or privacy restriction.
 
-[Back to macOS Utilities](../README.md) · [Original suppression script](LEGACY.md)
+[Back to macOS Utilities](../README.md)
 
 ## Requirements and compatibility
 
@@ -16,7 +16,7 @@ The new [spotlight-apps-shortcut.py](spotlight-apps-shortcut.py) routes the shor
 
 The native shortcut IDs and activation/verification APIs are internal macOS interfaces. The script checks the OS major version, Apps bundle identity, API availability, conflicts, saved values, and active bindings; it refuses unsupported versions rather than guessing.
 
-Read-only compatibility checks pass on the development Mac running **macOS 27.0**. The automated suite uses simulated preferences and does not apply real shortcuts. Full apply/restore and keyboard/UI acceptance still need to be checked on the target Mac; macOS 26 has not been live-tested here.
+Apply and stored/active-binding verification pass on the development Mac running **macOS 27.0**, and the user has confirmed the shortcut works. The automated suite uses simulated preferences and does not apply real shortcuts. Live restore still needs to be checked; macOS 26 has not been live-tested here.
 
 ## Set up Command-Space
 
@@ -99,11 +99,19 @@ After successful readback and active-binding verification, the backup is retaine
 
 There is no automatic rollback on a write/activation failure. A nonzero exit may mean the preferences changed but could not be activated or confirmed. The backup remains available for recovery. Inspect the error, use `status`, and restore if appropriate. A partial backup from a disk failure is rejected, not silently reused.
 
-## Existing suppression settings
+## Legacy script: deprecated and removed
 
-The original [spotlight-apps-only.sh](spotlight-apps-only.sh) is retained, unchanged, for reference. Its [separate guide](LEGACY.md) explains its incomplete source discovery, overwrite behavior, and reset-style `--revert` command.
+The original `spotlight-apps-only.sh` and its `LEGACY.md` guide have been removed. The Bash script suppressed a computed list of Spotlight content sources, but could not guarantee apps-only results. Its backup/write failures could go unnoticed, and its `--revert` command reset the suppression key rather than restoring previous choices. Use `spotlight-apps-shortcut.py` instead.
 
-The new script does **not** apply, clear, or restore that older script's settings. Its `restore` restores only the keyboard shortcuts; it never reads `~/.spotlight-prefs-backup.plist`. Do not confuse the two backups or undo commands.
+The original files remain recoverable from Git history in commit `dacd9df` (`Add native Spotlight apps-only shortcut utility`). For example, inspect the former guide without restoring or running the script:
+
+```sh
+git show dacd9df:spotlight_apps_only/LEGACY.md
+```
+
+Removing the old script does **not** undo its preference changes. The current script does not apply, clear, or restore `com.apple.Spotlight` → `EnabledPreferenceRules`. Its `restore` command restores only the keyboard shortcuts; it never reads the old `~/.spotlight-prefs-backup.plist` backup. Do not confuse the two backups or undo commands.
+
+No cleanup of the old suppression settings is required to use the new shortcut. If you want to change those result-category choices, review them in **System Settings → Spotlight**. Keep any legacy backup for reference; importing the whole old preference domain could overwrite unrelated settings changed since that backup.
 
 ## Troubleshooting
 

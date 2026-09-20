@@ -11,7 +11,7 @@ Each project owns its source, any build/install scripts, and detailed documentat
 | [Keyboard Color](keyboard_color_picker/README.md) | A color picker with debounced onboard saves, brightness controls, and inactivity timers for a supported Logitech G PRO X TKL LIGHTSPEED | Swift/AppKit, WebKit, JavaScript, C/IOKit |
 | [MKV Quick Look](mkv_open_project/README.md) | Finder spacebar previews for supported Matroska video/audio, with playback and seeking controls | Swift, Objective-C, CoreMedia, an XPC audio helper |
 | [MSG to Text](msg_to_text_project/README.md) | Read Outlook `.msg` headers and body as text through Quick Look, a Finder Quick Action, or a double-click handler | Python standard library, AppleScript, Swift |
-| [Spotlight Apps Only](spotlight_apps_only/README.md) | Map ⌘Space to Spotlight's native Applications view, with backup and exact shortcut restoration | Python standard library, native macOS shortcut APIs; legacy Bash script |
+| [Spotlight Apps Only](spotlight_apps_only/README.md) | Map ⌘Space to Spotlight's native Applications view, with backup and exact shortcut restoration | Python standard library, native macOS shortcut APIs |
 
 These are purpose-built tools, not general compatibility guarantees. Check each project's README for supported hardware, formats, macOS requirements, signing notes, and limitations.
 
@@ -70,7 +70,7 @@ cd spotlight_apps_only
 python3 spotlight-apps-shortcut.py plan
 ```
 
-No service or replacement launcher is installed. An explicit `apply` command backs up and remaps ⌘Space to the native Apps view; `restore` reinstates the original shortcut entries. Other Spotlight entry points remain available. Read the [usage, backup behavior, and limitations](spotlight_apps_only/README.md) before applying. The older source-suppression script is retained separately and is not the recommended apps-only workflow.
+No service or replacement launcher is installed. An explicit `apply` command backs up and remaps ⌘Space to the native Apps view; `restore` reinstates the original shortcut entries. Other Spotlight entry points remain available. Read the [usage, backup behavior, and limitations](spotlight_apps_only/README.md) before applying. The older source-suppression script has been deprecated and removed; see the [migration notes](spotlight_apps_only/README.md#legacy-script-deprecated-and-removed) if you previously used it.
 
 ## Development and checks
 
@@ -101,7 +101,7 @@ macos-utilities/
 ├── keyboard_color_picker/     # native shell/helper, web UI, docs, offline tests
 ├── mkv_open_project/          # player extension, audio helper, developer harness
 ├── msg_to_text_project/       # parser, AppleScript app, Quick Action, extension
-└── spotlight_apps_only/      # apps-only shortcut script, tests, legacy suppression tool
+└── spotlight_apps_only/      # apps-only shortcut script, tests, documentation
 ```
 
 ## What belongs in Git

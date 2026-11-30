@@ -1,6 +1,6 @@
 # macOS Utilities
 
-A collection of small, independent macOS utilities for everyday annoyances: setting a keyboard's lighting, previewing MKV videos in Finder, reading Outlook messages without Outlook, simplifying Spotlight results, and displaying folder item counts.
+A collection of small, independent macOS utilities for everyday annoyances: setting a keyboard's lighting, previewing MKV videos in Finder, reading Outlook messages without Outlook, simplifying Spotlight results, displaying folder item counts, and keeping a stopwatch or timer in a floating window.
 
 Each project owns its source, any build/install scripts, and detailed documentation. There is no shared application, root installer, or requirement to use every utility.
 
@@ -13,6 +13,7 @@ Each project owns its source, any build/install scripts, and detailed documentat
 | [MSG to Text](msg_to_text_project/README.md) | Read Outlook `.msg` headers and body as text through Quick Look, a Finder Quick Action, or a double-click handler | Python standard library, AppleScript, Swift |
 | [Spotlight Apps Only](spotlight_apps_only/README.md) | Map ⌘Space to Spotlight's native Applications view, with backup and exact shortcut restoration | Python standard library, native macOS shortcut APIs |
 | [Folder Counts](finder_folder_counts/README.md) | Background recursive folder counts in Finder's Comments column, with login startup and reversible comment updates | Swift/AppKit, Finder AppleScript, FSEvents, launchd |
+| [Floating Timer](floating_timer/README.md) | A stopwatch and countdown timer in a floating, resizable window with keyboard control and an alarm | Swift/AppKit, CoreText |
 
 These are purpose-built tools, not general compatibility guarantees. Check each project's README for supported hardware, formats, macOS requirements, signing notes, and limitations.
 
@@ -85,6 +86,19 @@ Installs `~/Applications/Folder Counts.app` and a per-user login agent. Approve 
 
 [Counting rules, resource limits, permissions, and recovery](finder_folder_counts/README.md)
 
+### Floating Timer
+
+```sh
+cd floating_timer
+bash test.sh
+bash build.sh
+open "build/Floating Timer.app"
+```
+
+Builds an ad-hoc-signed app inside the project directory; it does not install a service, a login item, or a menu-bar item. The window floats above other windows and resizes freely, with a stopwatch and a countdown timer that run independently. Space starts and pauses, typed digits set the timer, and the alarm flashes and plays a system sound. The optional `install.sh` copies the app to `~/Applications`; `uninstall.sh` removes that copy and its preferences. Quitting stops a running stopwatch or timer.
+
+[Keys, timer entry, alarm behavior, and testing](floating_timer/README.md)
+
 ## Development and checks
 
 Work inside the relevant project; there is no root build pipeline. Build outputs are intentionally ignored, so a fresh clone contains source rather than ready-to-run app bundles.
@@ -111,6 +125,14 @@ Folder Counts has offline Swift tests using temporary fixtures and a simulated F
 bash finder_folder_counts/test.sh
 ```
 
+Floating Timer has offline Swift tests driven by a hand-advanced clock, with no window or sound:
+
+```sh
+bash floating_timer/test.sh
+```
+
+Its `test-live.sh` is a live check: it opens the real window for a few seconds with throwaway settings.
+
 ## Repository layout
 
 ```text
@@ -121,7 +143,8 @@ macos-utilities/
 ├── mkv_open_project/          # player extension, audio helper, developer harness
 ├── msg_to_text_project/       # parser, AppleScript app, Quick Action, extension
 ├── spotlight_apps_only/      # apps-only shortcut script, tests, documentation
-└── finder_folder_counts/     # menu-bar agent, recursive counts, recovery, tests
+├── finder_folder_counts/     # menu-bar agent, recursive counts, recovery, tests
+└── floating_timer/           # floating stopwatch/timer window, tests, icon tool
 ```
 
 ## What belongs in Git

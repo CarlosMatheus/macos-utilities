@@ -6,6 +6,51 @@ It is one window with one stopwatch and one timer. There is no menu-bar item, no
 
 [Back to macOS Utilities](../README.md)
 
+## Screenshots
+
+| Stopwatch | Timer |
+| :---: | :---: |
+| <img src="docs/stopwatch.png" width="300" alt="Stopwatch showing 01:23.4 in a light window"> | <img src="docs/timer.png" width="300" alt="Timer showing 04:37 in a dark window"> |
+| Counts up, with tenths of a second | Counts down in whole seconds |
+
+The window follows the system appearance, light or dark.
+
+### Controls
+
+Moving the pointer over the window reveals the control strip (stopwatch/timer switch, start or pause, reset) and the close and minimize buttons. They fade out again when the pointer leaves.
+
+| Running stopwatch | Timer ready to start |
+| :---: | :---: |
+| <img src="docs/controls-light.png" width="340" alt="Stopwatch with the control strip showing a pause button"> | <img src="docs/controls-dark.png" width="340" alt="Timer set to 25:00 with the control strip showing a play button"> |
+
+### Different lengths of time
+
+The same window size at each stage. An hours field appears at one hour, and the digits shrink to keep fitting.
+
+| Seconds | Minutes | Over an hour | Over ten hours |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/time-seconds.png" width="210" alt="Stopwatch showing 00:07.3"> | <img src="docs/time-minutes.png" width="210" alt="Stopwatch showing 12:34.5"> | <img src="docs/time-hours.png" width="210" alt="Stopwatch showing 1:02:05.3"> | <img src="docs/time-ten-hours.png" width="210" alt="Stopwatch showing 12:34:56.7"> |
+| `00:07.3` | `12:34.5` | `1:02:05.3` | `12:34:56.7` |
+
+The timer gains an hours field the same way:
+
+<img src="docs/timer-hours.png" width="300" alt="Timer showing 1:30:00">
+
+### States
+
+| Paused | Typing a length | Alarm |
+| :---: | :---: | :---: |
+| <img src="docs/state-paused.png" width="230" alt="Paused stopwatch with dimmed digits"> | <img src="docs/state-typing.png" width="230" alt="Timer length being typed, in the accent color"> | <img src="docs/state-alarm.png" width="230" alt="Finished timer showing 00:00 in red"> |
+| Dimmed digits | Accent color while typing | Flashes red at zero |
+
+### Any size
+
+The digits scale with the window, from a small corner readout to a wide banner.
+
+<img src="docs/size-small.png" width="150" alt="A small window showing 01:23.4"> &nbsp; <img src="docs/size-wide.png" width="460" alt="A wide window showing 1:02:05.3">
+
+These images are produced by the app's own offscreen renderer (`bash screenshots.sh`), not captured from the screen. They show the real window contents, with two differences from what you see in use: the backdrop is a solid color where the real window is slightly translucent, and the close and minimize buttons are drawn gray, as in a window that is not frontmost.
+
 ## Build and run
 
 Requires macOS 13+ and Apple's Command Line Tools (`xcrun swiftc`, `codesign`, `iconutil`). Xcode is not needed. The app uses only system frameworks.
@@ -101,7 +146,9 @@ For layout work there is an offscreen renderer that writes the window content to
     --size 280x120 --mode stopwatch --elapsed 83.4 --controls --dark
 ```
 
-Options: `--mode stopwatch|timer`, `--duration <seconds>`, `--elapsed <seconds>`, `--paused`, `--entry <digits>`, `--controls`, `--dark`. The translucent backdrop cannot be captured offscreen, so the snapshot uses a plain background.
+Options: `--mode stopwatch|timer`, `--duration <seconds>`, `--elapsed <seconds>`, `--paused`, `--entry <digits>`, `--controls`, `--dark`, `--chrome` (draw the whole window with rounded corners instead of only its content), and `--scale <1-4>` (pixels per point, default 2). The translucent backdrop cannot be captured offscreen, so the snapshot uses a solid background.
+
+`bash screenshots.sh` rebuilds the app and regenerates every image in `docs/` with this renderer.
 
 ### Not verified
 
@@ -120,6 +167,8 @@ floating_timer/
 ├── Info.plist
 ├── build.sh / install.sh / uninstall.sh
 ├── test.sh / test-live.sh
+├── screenshots.sh        # regenerates docs/*.png
+├── docs/                 # README images
 ├── Sources/
 │   ├── Core.swift        # stopwatch, countdown, typing, formatting, engine, settings (no AppKit)
 │   ├── Views.swift       # auto-sizing time display, control strip, window content

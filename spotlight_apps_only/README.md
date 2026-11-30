@@ -115,6 +115,7 @@ No cleanup of the old suppression settings is required to use the new shortcut. 
 
 ## Troubleshooting
 
+- **Command-Space does nothing at all:** most likely the panel is opening off-screen. See [Command-Space does nothing](#command-space-does-nothing-panel-opens-off-screen) below.
 - **Command-Space still opens mixed search:** run `status`. If preferences are configured but not active, log out/in and check again. Also check whether another launcher has captured Command-Space.
 - **Another shortcut already uses Command-Space:** resolve that conflict explicitly in Keyboard Shortcuts, then preview again. This tool does not silently disable unrelated shortcuts.
 - **Apps-only mappings already exist without a backup:** the tool cannot infer the original state and refuses to adopt it as a restorable installation. Check your current Keyboard Shortcuts manually.
@@ -122,6 +123,53 @@ No cleanup of the old suppression settings is required to use the new shortcut. 
 - **An app is missing from Apps view:** this tool changes the entry point, not indexing or application discovery. Check that the app is installed/indexed and inspect Spotlight's settings separately.
 - **A macOS update breaks compatibility:** retain the backup and report the OS version/error. Do not bypass the checks or assume private IDs/APIs are stable.
 - **Other result types appear after changing tabs/modes:** expected; this is not a lock on Spotlight's interface. Applications mode is the scope used when launching through the configured ⌘Space shortcut.
+
+### Command-Space does nothing (panel opens off-screen)
+
+**Symptom:** pressing ⌘Space shows nothing, with no error, and `python3 spotlight-apps-shortcut.py open` shows nothing either. This has happened more than once on the development Mac.
+
+**Cause:** the shortcut works and the panel does open, but at a position outside every connected display. The process that hosts the Spotlight panel keeps its window position in memory, so after a monitor that held the panel is disconnected or rearranged, the panel keeps toggling at the old coordinates. It is not a fault in this tool; plain Spotlight is affected the same way.
+
+**Quick fix:** restart the host process. It relaunches on the next ⌘Space and the panel returns to the centre of the main display.
+
+```sh
+killall "Siri AI"
+```
+
+On macOS 27.2 the host is `/System/Applications/Siri AI.app` (launchd service `com.apple.campo`). The older `com.apple.Spotlight` agent is not loaded on this version, so `killall Spotlight` finds nothing. Nothing in this tool's settings needs to be reapplied afterwards.
+
+**Confirming the diagnosis** (optional, all read-only):
+
+1. Check the binding. Both lines should read `configured` and `verified`; if not, this is a different problem.
+
+   ```sh
+   python3 spotlight-apps-shortcut.py status
+   ```
+
+2. Compare the panel position with the display bounds. Press ⌘Space once first if no panel line is printed.
+
+   ```sh
+   swift - <<'SWIFT'
+   import AppKit
+   for s in NSScreen.screens { print("display:", s.localizedName, s.frame) }
+   let windows = CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String: Any]]
+   for w in windows where (w["kCGWindowOwnerName"] as? String) == "Siri" && (w["kCGWindowLayer"] as? Int) == 23 {
+       print("spotlight panel:", w["kCGWindowBounds"]!, "onscreen:", w["kCGWindowIsOnscreen"] ?? 0)
+   }
+   SWIFT
+   ```
+
+   A panel `X` or `Y` outside every display frame confirms it. Observed case: panel at `X = 2688` with a single 2560-wide display; after the restart it sat at `X = 960`.
+
+3. To see whether key presses arrive at all, check that the Dock forwarded them. One line per press means the shortcut is being delivered and the problem is downstream. Use `/usr/bin/log`, because `log` alone is a zsh builtin.
+
+   ```sh
+   /usr/bin/log show --last 10m --style compact --predicate 'process == "Dock" AND subsystem == "com.apple.dock" AND category == "spotlight" AND eventMessage BEGINSWITH "Sending"'
+   ```
+
+   No lines after pressing ⌘Space points instead to another app capturing the shortcut.
+
+The process, window owner, and layer names above are internal to macOS 27.2 and may change in later versions.
 
 ## Offline tests
 
